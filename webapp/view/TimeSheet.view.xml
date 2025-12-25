@@ -1,0 +1,541 @@
+<mvc:View 
+       xmlns:mvc="sap.ui.core.mvc" 
+       xmlns="sap.m" 
+       controllerName="timesheetproject.controller.TimeSheet"
+       displayBlock="true">
+  <Page title="PROGRAM: Royal Commission for Al Ula – Sharaan Resort" >
+  
+    <IconTabBar id="iconTabBar">
+       <items>
+        <IconTabFilter text="Mar-2023 Summary"   icon="sap-icon://calendar">
+        <content>
+        <Panel  class="borderedTable">
+            <Table    items="{EmployeeTimeSheetModel>/Weeks/0/entries}">
+         <headerToolbar>
+            <Toolbar>
+         <ToolbarSpacer />
+           <Title text="MONTHLY SUMMARY FOR Mar-2023" level="H2" class="blueTitle" />
+        <ToolbarSpacer />
+  </Toolbar>
+</headerToolbar>
+    <columns>
+      <Column><Text text="Sr#"/></Column>
+      <Column><Text text="Employee Name"/></Column>
+      <Column><Text text="Position Title"/></Column>
+     
+      <Column><Text text="(03/Mar/23)"/></Column>
+      <Column><Text text=" (10/Mar/23)"/></Column>
+      <Column><Text text="(17/Mar/23)"/></Column>
+      <Column><Text text="(24/Mar/23)"/></Column>
+      <Column><Text text="(31/Mar/23)"/></Column>
+      <Column><Text text="Total Manhours"/></Column>
+    </columns>
+    <items>
+    <ColumnListItem  class="{= ${EmployeeTimeSheetModel>isTotalRow} ? 'totalRow' : '' }">
+<cells>
+  <Text text="{EmployeeTimeSheetModel>EmployeeId}" />
+
+  <!-- Show 'Total' in Employee Name column if isTotalRow=true -->
+  <Text text="{
+    parts: [
+      'EmployeeTimeSheetModel>EmployeeName',
+      'EmployeeTimeSheetModel>isTotalRow'
+    ],
+    formatter: '.formatEmployeeName'
+  }" />
+
+  <Text text="{EmployeeTimeSheetModel>PositionTitle}" />
+
+  <Text text="{EmployeeTimeSheetModel>hours/0}" />
+  <Text text="{EmployeeTimeSheetModel>hours/1}" />
+  <Text text="{EmployeeTimeSheetModel>hours/2}" />
+  <Text text="{EmployeeTimeSheetModel>hours/3}" />
+  <Text text="{EmployeeTimeSheetModel>hours/4}" />
+
+  <!-- Total Manhours using expression binding -->
+<Text text="{= (
+    (parseFloat(${EmployeeTimeSheetModel>hours}[0]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[1]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[2]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[3]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[4]) || 0)
+).toFixed(2)}"/>
+</cells>
+      </ColumnListItem>
+    </items>
+    
+  </Table>
+     <Panel   >
+         <Title text="Approvals"></Title>
+         <HBox class="sapUiSmallMarginTop"  alignContent="Center" justifyContent="SpaceBetween">
+<VBox>
+
+<Text text="JASARA" />
+<Text text=""/>
+<Text text="Name: Philip Tyrer"/>
+<Text text="Role: Project Director"/>
+<Text text=""/>
+<Text text="Signature:"/>
+</VBox>
+<VBox>
+<Text text="CLIENT/RCU"/>
+<Text text=""/>
+<Text text="Name: Mark Priestley"/>
+<Text text="Role: Development Director"/>
+<Text text=""/>
+<Text text="Signature: " class="sapUiSmallMarginEnd"/>
+<Text text=""/>
+<Text text=""/>
+
+</VBox>
+</HBox>
+</Panel>
+
+
+  </Panel>
+   
+          </content>
+          
+        </IconTabFilter>
+
+        <!-- Tab 2: WEEK ENDING 31 Mar -->
+        <IconTabFilter text=" 31-Mar 2023" icon="sap-icon://calendar">
+         <content>
+         <Panel  class="borderedTable">
+        
+    <Table  items="{EmployeeTimeSheetModel>/Weeks/1/entries}">
+      <headerToolbar>
+        <Toolbar>
+        <ToolbarSpacer ></ToolbarSpacer>
+          <Title  class="blueTitle" text="WEEKLY SUMMARY FOR WEEK ENDING 31 Mar 2023" level="H2" />
+          <ToolbarSpacer ></ToolbarSpacer>
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Sr#"/></Column>
+        <Column><Text text="Employee Name"/></Column>
+        <Column><Text text="Position Title"/></Column>
+       
+        <Column><Text text="Sat (25/Mar/23)"/></Column>
+        <Column><Text text="Sun (26/Mar/23)"/></Column>
+        <Column><Text text="Mon (27/Mar/23)"/></Column>
+        <Column><Text text="Tue (28/Mar/23)"/></Column>
+        <Column><Text text="Wed (29/Mar/23)"/></Column>
+        <Column><Text text="Thu (30/Mar/23)"/></Column>
+        <Column><Text text="Fri (31/Mar/23)"/></Column>
+        <Column><Text text="Total Manhours"/></Column>
+      </columns>
+      <items>
+       <ColumnListItem >
+
+          <cells>
+            <Text text="{EmployeeTimeSheetModel>EmployeeId}" />
+            <Text text="{EmployeeTimeSheetModel>EmployeeName}" />
+            <Text text="{EmployeeTimeSheetModel>PositionTitle}" />
+            
+                <Text text="{EmployeeTimeSheetModel>hours/0}"/>
+
+            <Text text="{EmployeeTimeSheetModel>hours/1}" />
+            <Text text="{EmployeeTimeSheetModel>hours/2}" />
+            <Text text="{EmployeeTimeSheetModel>hours/3}" />
+            <Text text="{EmployeeTimeSheetModel>hours/4}" />
+            <Text text="{EmployeeTimeSheetModel>hours/5}" />
+            <Text text="{EmployeeTimeSheetModel>hours/6}" />
+          <Text text="{= (
+    (parseFloat(${EmployeeTimeSheetModel>hours}[0]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[1]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[2]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[3]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[4]) || 0) +
+     (parseFloat(${EmployeeTimeSheetModel>hours}[5]) || 0) +
+      (parseFloat(${EmployeeTimeSheetModel>hours}[6]) || 0)
+).toFixed(2)}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+       <Panel  >
+         <Title text="Approvals"></Title>
+         <HBox class="sapUiSmallMarginTop"  alignContent="Center" justifyContent="SpaceBetween">
+<VBox>
+
+<Text text="JASARA" />
+<Text text=""/>
+<Text text="Name: Philip Tyrer"/>
+<Text text="Role: Project Director"/>
+<Text text=""/>
+<Text text="Signature:"/>
+</VBox>
+<VBox>
+<Text text="CLIENT/RCU"/>
+<Text text=""/>
+<Text text="Name: Mark Priestley"/>
+<Text text="Role: Development Director"/>
+<Text text=""/>
+<Text text="Signature: " class="sapUiSmallMarginEnd"/>
+<Text text=""/>
+<Text text=""/>
+
+</VBox>
+</HBox>
+</Panel>
+   
+    </Panel>
+          </content>
+        </IconTabFilter>
+
+         <!-- Tab 3: WEEK ENDING 24 Mar -->
+         <IconTabFilter text="24 Mar 2023" icon="sap-icon://calendar">
+          <content><Panel class="borderedTable">
+            <Table  items="{EmployeeTimeSheetModel>/Weeks/2/entries}">
+      <headerToolbar>
+        <Toolbar>
+        <ToolbarSpacer ></ToolbarSpacer>
+          <Title  class="blueTitle" text="WEEKLY SUMMARY FOR WEEK ENDING 24 Mar 2023" level="H2" />
+          <ToolbarSpacer ></ToolbarSpacer>
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Sr#"/></Column>
+        <Column><Text text="Employee Name"/></Column>
+        <Column><Text text="Position Title"/></Column>
+      
+        <Column><Text text="Sat (18/Mar/23)"/></Column>
+        <Column><Text text="Sun (19/Mar/23)"/></Column>
+        <Column><Text text="Mon (20/Mar/23)"/></Column>
+        <Column><Text text="Tue (21/Mar/23)"/></Column>
+        <Column><Text text="Wed (22/Mar/23)"/></Column>
+        <Column><Text text="Thu (23/Mar/23)"/></Column>
+        <Column><Text text="Fri (24/Mar/23)"/></Column>
+        <Column><Text text="Total Manhours"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+
+          <cells>
+            <Text text="{EmployeeTimeSheetModel>EmployeeId}" />
+            <Text text="{EmployeeTimeSheetModel>EmployeeName}" />
+            <Text text="{EmployeeTimeSheetModel>PositionTitle}" />
+           
+            <Text text="{EmployeeTimeSheetModel>hours/0}" />
+            <Text text="{EmployeeTimeSheetModel>hours/1}" />
+            <Text text="{EmployeeTimeSheetModel>hours/2}" />
+            <Text text="{EmployeeTimeSheetModel>hours/3}" />
+            <Text text="{EmployeeTimeSheetModel>hours/4}" />
+            <Text text="{EmployeeTimeSheetModel>hours/5}" />
+            <Text text="{EmployeeTimeSheetModel>hours/6}" />
+               <Text text="{= (
+    (parseFloat(${EmployeeTimeSheetModel>hours}[0]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[1]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[2]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[3]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[4]) || 0) +
+     (parseFloat(${EmployeeTimeSheetModel>hours}[5]) || 0) +
+      (parseFloat(${EmployeeTimeSheetModel>hours}[6]) || 0)
+).toFixed(2)}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+       <Panel   >
+         <Title text="Approvals"></Title>
+         <HBox class="sapUiSmallMarginTop"  alignContent="Center" justifyContent="SpaceBetween">
+<VBox>
+
+<Text text="JASARA" />
+<Text text=""/>
+<Text text="Name: Philip Tyrer"/>
+<Text text="Role: Project Director"/>
+<Text text=""/>
+<Text text="Signature:"/>
+</VBox>
+<VBox>
+<Text text="CLIENT/RCU"/>
+<Text text=""/>
+<Text text="Name: Mark Priestley"/>
+<Text text="Role: Development Director"/>
+<Text text=""/>
+<Text text="Signature: " class="sapUiSmallMarginEnd"/>
+<Text text=""/>
+<Text text=""/>
+
+</VBox>
+</HBox>
+</Panel>
+   
+    </Panel>
+ 
+          </content>
+        </IconTabFilter>
+
+         <!-- Tab 4: WEEK ENDING 17 Mar -->
+         <IconTabFilter text="  17 Mar-2023 " icon="sap-icon://calendar">
+         <content>
+         <Panel  class="borderedTable">
+       
+   <Table  items="{EmployeeTimeSheetModel>/Weeks/3/entries}">
+      <headerToolbar>
+        <Toolbar>
+        <ToolbarSpacer ></ToolbarSpacer>
+          <Title class="blueTitle" text="WEEKLY SUMMARY FOR WEEK ENDING 17 Mar 2023" level="H2" />
+          <ToolbarSpacer ></ToolbarSpacer>
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Sr#"/></Column>
+        <Column><Text text="Employee Name"/></Column>
+        <Column><Text text="Position Title"/></Column>
+       
+        <Column><Text text="Sat (11/Mar/23)"/></Column>
+        <Column><Text text="Sun (12/Mar/23)"/></Column>
+        <Column><Text text="Mon (13/Mar/23)"/></Column>
+        <Column><Text text="Tue (14/Mar/23)"/></Column>
+        <Column><Text text="Wed (15/Mar/23)"/></Column>
+        <Column><Text text="Thu (16/Mar/23)"/></Column>
+        <Column><Text text="Fri (17/Mar/23)"/></Column>
+        <Column><Text text="Total Manhours"/></Column>
+      </columns>
+      <items>
+       <ColumnListItem >
+
+          <cells>
+            <Text text="{EmployeeTimeSheetModel>EmployeeId}" />
+            <Text text="{EmployeeTimeSheetModel>EmployeeName}" />
+            <Text text="{EmployeeTimeSheetModel>PositionTitle}" />
+            
+            <Text text="{EmployeeTimeSheetModel>hours/0}" />
+            <Text text="{EmployeeTimeSheetModel>hours/1}" />
+            <Text text="{EmployeeTimeSheetModel>hours/2}" />
+            <Text text="{EmployeeTimeSheetModel>hours/3}" />
+            <Text text="{EmployeeTimeSheetModel>hours/4}" />
+            <Text text="{EmployeeTimeSheetModel>hours/5}" />
+            <Text text="{EmployeeTimeSheetModel>hours/6}" />
+               <Text text="{= (
+    (parseFloat(${EmployeeTimeSheetModel>hours}[0]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[1]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[2]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[3]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[4]) || 0) +
+     (parseFloat(${EmployeeTimeSheetModel>hours}[5]) || 0) +
+      (parseFloat(${EmployeeTimeSheetModel>hours}[6]) || 0)
+).toFixed(2)}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+       <Panel  >
+         <Title text="Approvals"></Title>
+         <HBox class="sapUiSmallMarginTop"  alignContent="Center" justifyContent="SpaceBetween">
+<VBox>
+
+<Text text="JASARA" />
+<Text text=""/>
+<Text text="Name: Philip Tyrer"/>
+<Text text="Role: Project Director"/>
+<Text text=""/>
+<Text text="Signature:"/>
+</VBox>
+<VBox>
+<Text text="CLIENT/RCU"/>
+<Text text=""/>
+<Text text="Name: Mark Priestley"/>
+<Text text="Role: Development Director"/>
+<Text text=""/>
+<Text text="Signature: " class="sapUiSmallMarginEnd"/>
+<Text text=""/>
+<Text text=""/>
+
+</VBox>
+</HBox>
+</Panel>
+   
+    </Panel>
+   
+         </content>
+          </IconTabFilter>
+
+        <!-- Tab 5: WEEK ENDING 10 Mar -->
+         <IconTabFilter text="10 Mar 2023" icon="sap-icon://calendar">
+        <content>
+        <Panel  class="borderedTable">
+          <Table  items="{EmployeeTimeSheetModel>/Weeks/4/entries}">
+      <headerToolbar>
+        <Toolbar>
+        <ToolbarSpacer ></ToolbarSpacer>
+          <Title  class="blueTitle" text="WEEKLY SUMMARY FOR WEEK ENDING 10 Mar 2023" level="H2" />
+          <ToolbarSpacer ></ToolbarSpacer>
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Sr#"/></Column>
+        <Column><Text text="Employee Name"/></Column>
+        <Column><Text text="Position Title"/></Column>
+       
+         <Column><Text text="Sat (4/Mar/23)"/></Column>
+        <Column><Text text="Sun (5/Mar/23)"/></Column>
+        <Column><Text text="Mon (6/Mar/23)"/></Column>
+        <Column><Text text="Tue (7/Mar/23)"/></Column>
+        <Column><Text text="Wed (8/Mar/23)"/></Column>
+        <Column><Text text="Thu (9/Mar/23)"/></Column>
+        <Column><Text text="Fri (10/Mar/23)"/></Column>
+       
+        <Column><Text text="Total Manhours"/></Column>
+      </columns>
+      <items>
+       <ColumnListItem >
+
+          <cells>
+            <Text text="{EmployeeTimeSheetModel>EmployeeId}" />
+            <Text text="{EmployeeTimeSheetModel>EmployeeName}" />
+            <Text text="{EmployeeTimeSheetModel>PositionTitle}" />
+            
+            <Text text="{EmployeeTimeSheetModel>hours/0}" />
+            <Text text="{EmployeeTimeSheetModel>hours/1}" />
+            <Text text="{EmployeeTimeSheetModel>hours/2}" />
+            <Text text="{EmployeeTimeSheetModel>hours/3}" />
+            <Text text="{EmployeeTimeSheetModel>hours/4}" />
+            <Text text="{EmployeeTimeSheetModel>hours/5}" />
+            <Text text="{EmployeeTimeSheetModel>hours/6}" />
+                <Text text="{= (
+    (parseFloat(${EmployeeTimeSheetModel>hours}[0]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[1]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[2]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[3]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[4]) || 0) +
+     (parseFloat(${EmployeeTimeSheetModel>hours}[5]) || 0) +
+      (parseFloat(${EmployeeTimeSheetModel>hours}[6]) || 0)
+).toFixed(2)}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+      <Panel  >
+         <Title text="Approvals"></Title>
+         <HBox class="sapUiSmallMarginTop"  alignContent="Center" justifyContent="SpaceBetween">
+<VBox>
+
+<Text text="JASARA" />
+<Text text=""/>
+<Text text="Name: Philip Tyrer"/>
+<Text text="Role: Project Director"/>
+<Text text=""/>
+<Text text="Signature:"/>
+</VBox>
+<VBox>
+<Text text="CLIENT/RCU"/>
+<Text text=""/>
+<Text text="Name: Mark Priestley"/>
+<Text text="Role: Development Director"/>
+<Text text=""/>
+<Text text="Signature: " class="sapUiSmallMarginEnd"/>
+<Text text=""/>
+<Text text=""/>
+
+</VBox>
+</HBox>
+</Panel>
+    
+    </Panel>
+        </content>
+        </IconTabFilter>
+
+          <!-- Tab 6: WEEK ENDING 3 Mar -->
+         <IconTabFilter text="3 Mar 2023" icon="sap-icon://calendar">
+         <content>
+         <Panel class="borderedTable">
+         
+    <Table   items="{EmployeeTimeSheetModel>/Weeks/5/entries}">
+      <headerToolbar>
+        <Toolbar>
+        <ToolbarSpacer ></ToolbarSpacer>
+          <Title  class="blueTitle" text="WEEKLY SUMMARY FOR WEEK ENDING 3 Mar 2023" level="H2" />
+          <ToolbarSpacer ></ToolbarSpacer>
+        </Toolbar>
+        
+      </headerToolbar>
+      <columns>
+        <Column><Text text="Sr#"/></Column>
+        <Column><Text text="Employee Name"/></Column>
+        <Column><Text text="Position Title"/></Column>
+        
+        <Column><Text text="Sat (25/Mar/23)"/></Column>
+        <Column><Text text="Sun (26/Mar/23)"/></Column>
+        <Column><Text text="Mon (27/Mar/23)"/></Column>
+        <Column><Text text="Tue (28/Mar/23)"/></Column>
+        <Column><Text text="Wed (1/Feb/23)"/></Column>
+        <Column><Text text="Thu (2/Feb/23)"/></Column>
+        <Column><Text text="Fri (3/Feb/23)"/></Column>
+        
+        <Column><Text text="Total Manhours"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem >
+
+          <cells>
+            <Text text="{EmployeeTimeSheetModel>EmployeeId}" />
+            <Text text="{EmployeeTimeSheetModel>EmployeeName}" />
+            <Text text="{EmployeeTimeSheetModel>PositionTitle}" />
+            
+            <Text text="{EmployeeTimeSheetModel>hours/0}" />
+            <Text text="{EmployeeTimeSheetModel>hours/1}" />
+            <Text text="{EmployeeTimeSheetModel>hours/2}" />
+            <Text text="{EmployeeTimeSheetModel>hours/3}" />
+            <Text text="{EmployeeTimeSheetModel>hours/4}" />
+            <Text text="{EmployeeTimeSheetModel>hours/5}" />
+            <Text text="{EmployeeTimeSheetModel>hours/6}" />
+               <Text text="{= (
+    (parseFloat(${EmployeeTimeSheetModel>hours}[0]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[1]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[2]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[3]) || 0) +
+    (parseFloat(${EmployeeTimeSheetModel>hours}[4]) || 0) +
+     (parseFloat(${EmployeeTimeSheetModel>hours}[5]) || 0) +
+      (parseFloat(${EmployeeTimeSheetModel>hours}[6]) || 0)
+).toFixed(2)}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+       <Panel   >
+         <Title text="Approvals"></Title>
+         <HBox class="sapUiSmallMarginTop"  alignContent="Center" justifyContent="SpaceBetween">
+<VBox>
+
+<Text text="JASARA" />
+<Text text=""/>
+<Text text="Name: Philip Tyrer"/>
+<Text text="Role: Project Director"/>
+<Text text=""/>
+<Text text="Signature:"/>
+</VBox>
+<VBox>
+<Text text="CLIENT/RCU"/>
+<Text text=""/>
+<Text text="Name: Mark Priestley"/>
+<Text text="Role: Development Director"/>
+<Text text=""/>
+<Text text="Signature: " class="sapUiSmallMarginEnd"/>
+<Text text=""/>
+<Text text=""/>
+
+</VBox>
+</HBox>
+</Panel>
+   
+    </Panel>
+   
+         </content>
+        </IconTabFilter>
+         </items> 
+         </IconTabBar>
+       
+        
+       
+<VBox id="pdfHiddenContainer" visible="true"  />
+<Button  class="sapUiSmallMarginTop"  type="Emphasized" text="Download PDF" icon="sap-icon://download" press="onDownloadPDF" />
+
+ 
+ 
+
+  </Page>
+</mvc:View>

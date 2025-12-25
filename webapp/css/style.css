@@ -1,0 +1,18 @@
+.blueTitle {
+    background-color: #0d6efd; /* Bootstrap Blue or any shade */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.borderedTable {
+    border: 1px solid #0d6efd;
+}
+
+.borderedTable th {
+    border: 1px solid
+}.totalRow {
+  font-weight: bold;
+  background-color: #eef2f7;
+}
